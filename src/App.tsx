@@ -6,7 +6,8 @@ function App() {
       <div id="slab">
         <h1>Henry Woodbury</h1>
         <div className="card">
-          <h2>Work done at Brightcove:</h2>
+          <h2>Currently at <a href="https://www.mavenagi.com/">Maven AGI</a></h2>
+          <h2>Previously at Brightcove:</h2>
           <ul>
             <li>
               I worked across the entire suite of products in <a href="https://studio.support.brightcove.com/get-started/index.html" target="_blank">Visual Cloud Studio</a> with a focus on <a href="https://studio.support.brightcove.com/live/index.html" target="_blank">Live Streaming</a>. One example: <a href="https://studio.support.brightcove.com/live/live-module/creating-video-clip-using-live-module.html" target="_blank">Live Clipping</a>. 

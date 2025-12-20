@@ -195,7 +195,7 @@ const OceanEffect = () => {
     <div className={ classNames.join(' ') }>
       <Canvas 
         animate={animate}
-//        draw={draw}
+        draw={draw}
         fps={fps}
 //        onMouseMove={disturbanceEffect}
         getCanvasContext={getCanvasContext} 

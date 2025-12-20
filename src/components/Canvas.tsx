@@ -32,7 +32,7 @@ const Canvas = (props: CanvasProps) => {
   const currentTheme = getPreferredScheme();
   const canvasRef: RefObject<HTMLCanvasElement | null> = useRef(null);
   const [context, setContext] = useState<CanvasRenderingContext2D | null>(null);
-  const [theme, setTheme] = useState(currentTheme)
+  const [, setTheme] = useState(currentTheme)
 
   window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', event => {
     const preferredScheme = event.matches ? 'dark' : 'light';

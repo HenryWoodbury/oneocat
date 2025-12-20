@@ -91,6 +91,7 @@ const WavesEffect = () => {
     });
   };
 
+/*
   const drawUp = (i = 0) => {
     if (!canvasContext || !paths || i > paths.length) return;
     // Layers a slightly transparent layer over last drawn wave
@@ -107,6 +108,7 @@ const WavesEffect = () => {
       drawPath(canvasContext, w);
     });
   };
+*/
 
   const animate = () => {
     if (!canvasContext) return;
@@ -134,7 +136,7 @@ const WavesEffect = () => {
     <div className={ classNames.join(' ') }>
       <Canvas 
         animate={animate}
-//        draw={draw}
+        draw={draw}
 //        onMouseMove={disturbanceEffect}
         getCanvasContext={getCanvasContext} 
       />

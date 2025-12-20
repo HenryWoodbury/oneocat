@@ -19,7 +19,7 @@ export type CanvasProps = {
 const Canvas = (props: CanvasProps) => {
   const { 
     animate,
-    draw, 
+    draw,
     fps = 30, 
     getCanvasContext, 
     getCanvasWidth, 
@@ -85,7 +85,7 @@ const Canvas = (props: CanvasProps) => {
       frameId: 0, // will be overwritten
       lastUpdateTime: performance.now(), // Track time between updates
       lastRenderTime: performance.now(), // Track time between renders
-      frameInterval: 1000 / 30, // 30 frames per second
+      frameInterval: 1000 / fps, // 30 frames per second
     }
     // Need canvas context and a callback function
     if (context && animate) { 
@@ -116,7 +116,7 @@ const Canvas = (props: CanvasProps) => {
     return () => {
       window.cancelAnimationFrame(waveHandler.frameId);
     };
-  }, [animate, context]);
+  }, [animate, context, fps]);
 
   // One time draw
   useEffect(() => {

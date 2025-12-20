@@ -5,10 +5,14 @@ export type Grid2D = {
 
 export type Wave = {
   start: Grid2D[];
-  end?: Grid2D[];
+  end: Grid2D[];
+  tracks: Grid2D[];
   tension: number;
-  gap?: number;
-  speed?: number
+  gap: number;
+  speed: number;
+  step: number;
+  steps: number;
+  offsetY: number;
 }
 
 export type Waves = Wave[];

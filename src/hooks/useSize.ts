@@ -7,6 +7,7 @@ const useSize = (target: Target)  => {
   const [size, setSize] = useState<DOMRect>();
   useLayoutEffect(() => {
     if (target.current) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSize(target.current.getBoundingClientRect());
     }
   }, [target]);

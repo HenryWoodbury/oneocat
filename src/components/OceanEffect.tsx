@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 import { Canvas } from './Canvas';
 import { createBezierWave, drawPath, type Grid2D, type Waves } from '../lib/wavePath';
@@ -54,7 +54,7 @@ const definePath = (
 }
 
 const OceanEffect = () => {
-  const [canvasContext, setCanvasContext] = useState<CanvasRenderingContext2D | null>(null);
+  const canvasContextRef = useRef<CanvasRenderingContext2D | null>(null);
   const [paths, setPaths] = useState<Waves | null>([]);
   const fps = 30;
   const gap = 30;
@@ -66,7 +66,7 @@ const OceanEffect = () => {
   const speed = 1000; // milliseconds
 
   const getCanvasContext = useCallback((context: CanvasRenderingContext2D | null) => {
-    setCanvasContext(context);
+    canvasContextRef.current = context;
     if (!context) return;
     // All of these values can be made user-configurable
     let offsetY = 0;
@@ -105,6 +105,7 @@ const OceanEffect = () => {
 // Should be able to use lineDash and lineDashOffset following the same model as the SVG animation
 // animation: dash 5s linear;  where 'dash' changes offset from 1 to 0;
   const draw = () => {
+    const canvasContext = canvasContextRef.current;
     if (!canvasContext) return;
     // Layers a slightly transparent layer over last drawn wave
     const fillStyle = getPreferredScheme() === 'dark' ? 'rgb(13 14 17)' : 'rgb(255 255 255)';
@@ -129,6 +130,7 @@ const OceanEffect = () => {
   };
 
   const animate = () => {
+    const canvasContext = canvasContextRef.current;
     if (!canvasContext) return;
     const { devicePixelRatio: ratio = 1 } = window;
     const fillStyle = getPreferredScheme() === 'dark' ? 'rgb(13 14 17)' : 'rgb(255 255 255)';
@@ -154,7 +156,6 @@ const OceanEffect = () => {
         offsetY -= gap;
         end = definePath(canvasContext.canvas.width/ratio, offsetY, maxWavelength, maxCurves, playX, playY);
         tracks = defineTracks(start, end, p.steps);
-        console.log(tracks);
       } else {
         for (let i = 0; i < start.length; i++) {
           animatedPath.push({

@@ -1,14 +1,14 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Canvas } from './Canvas';
 
 import css from '../styles/draw.module.css';
 
 const MatrixEffect = () => {
-  const [canvasContext, setCanvasContext] = useState<CanvasRenderingContext2D | null>(null);
+  const canvasContextRef = useRef<CanvasRenderingContext2D | null>(null);
   const [canvasWidth, setCanvasWidth] = useState<number | null>(null);
 
   const getCanvasContext = (context: CanvasRenderingContext2D | null) => {
-    setCanvasContext(context);
+    canvasContextRef.current = context;
   };
 
   const getCanvasWidth = (width: number) => {
@@ -20,40 +20,45 @@ const MatrixEffect = () => {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZ';
   const letters = chars.split('');
   const fontSize = 10;
-  const columns = canvasWidth ? canvasWidth / fontSize : 10;
-  const drops: number[] = [];
-  for (let i = 0; i < columns; i++) {
-    drops[i] = 1;
-  }
+  const columnsCount = canvasWidth ? Math.floor(canvasWidth / fontSize) : 10;
+  const dropsRef = useRef<number[]>([]);
+  useEffect(() => {
+    dropsRef.current = Array(columnsCount).fill(1);
+  }, [columnsCount]);
 
   const convertMousePosToRowsAndCols = (x: number, y: number) => {
+    const canvasContext = canvasContextRef.current;
     if (!canvasContext) return { row: 0, col: 0 };
     const col = Math.floor(x / fontSize);
     const row = Math.min(Math.ceil(y / fontSize), Math.floor(canvasContext.canvas.height));
     return { row, col };
   };
 
-  // Disturbance Effect Handlers
-  let disturbanceRow = -1;
-  let disturbanceCol = -1;
-  let timeout: number;
+  const disturbanceRowRef = useRef(-1);
+  const disturbanceColRef = useRef(-1);
+  const timeoutRef = useRef<number>(0);
 
   const disturbanceEffect = (e: React.MouseEvent<HTMLElement>) => {
-    clearTimeout(timeout);
+    clearTimeout(timeoutRef.current);
     const bounds = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - bounds.left;
     const y = e.clientY - bounds.top;
     const { row, col } = convertMousePosToRowsAndCols(x, y);
-    disturbanceRow = row;
-    disturbanceCol = col;
-    timeout = setTimeout(() => {
-      disturbanceRow = -1;
-      disturbanceCol = -1;
+    disturbanceRowRef.current = row;
+    disturbanceColRef.current = col;
+    timeoutRef.current = setTimeout(() => {
+      disturbanceRowRef.current = -1;
+      disturbanceColRef.current = -1;
     }, 50);
   };
 
   const animate = () => {
+    const canvasContext = canvasContextRef.current;
     if (!canvasContext) return;
+    const drops = dropsRef.current;
+    const columns = drops.length;
+    const disturbanceRow = disturbanceRowRef.current;
+    const disturbanceCol = disturbanceColRef.current;
     const isDisturbanceAffectedPosition = (dropIndex: number) => {
       return drops[dropIndex] * fontSize > disturbanceRow && dropIndex === disturbanceCol;
     }
@@ -70,7 +75,7 @@ const MatrixEffect = () => {
       }
       if (isDisturbanceAffectedPosition(i)) {
         const h = Math.max(i - 1, 0);
-        const j = Math.min(i + 1, Math.floor(columns));
+        const j = Math.min(i + 1, columns);
         drops[h] = disturbanceRow;
         drops[i] = disturbanceRow;
         drops[j] = disturbanceRow;

@@ -8,8 +8,9 @@ const Delayer = ({ timer = 0, children }: PropsWithChildren<Delayer>) => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => setMounted(true), timer);
-  });
+    const id = setTimeout(() => setMounted(true), timer);
+    return () => clearTimeout(id);
+  }, [timer]);
 
   return (
     <>

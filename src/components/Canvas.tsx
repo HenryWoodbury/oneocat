@@ -29,15 +29,18 @@ const Canvas = (props: CanvasProps) => {
     onMouseMove
   } = props;
 
-  const currentTheme = getPreferredScheme();
   const canvasRef: RefObject<HTMLCanvasElement | null> = useRef(null);
   const [context, setContext] = useState<CanvasRenderingContext2D | null>(null);
-  const [, setTheme] = useState(currentTheme)
+  const [, setTheme] = useState(getPreferredScheme);
 
-  window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', event => {
-    const preferredScheme = event.matches ? 'dark' : 'light';
-    setTheme(preferredScheme);
-  });
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme:dark)');
+    const handler = (event: MediaQueryListEvent) => {
+      setTheme(event.matches ? 'dark' : 'light');
+    };
+    mediaQuery.addEventListener('change', handler);
+    return () => mediaQuery.removeEventListener('change', handler);
+  }, []);
 
   const resizeCanvas = (context: CanvasRenderingContext2D) => {
 		const canvas = context.canvas;

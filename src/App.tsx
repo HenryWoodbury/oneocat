@@ -20,7 +20,8 @@ function App() {
           </ul>
           <h2>A few ongoing projects:</h2>
           <ul>
-            <li><a href="https://www.jcoral.com/" target="_blank">Coral Woodbury (artist porfolio)</a></li>
+            <li><a href="https://baskerville.henrywoodbury.com/" target="_blank">Baskerville (letters, weather)</a></li>
+            <li><a href="https://www.jcoral.com/" target="_blank">Coral Woodbury (artist portfolio)</a></li>
             <li><a href="https://github.com/HenryWoodbury/batcast/wiki" target="_blank">Batcast (Google Chrome Extension)</a></li>
           </ul>
           <h2>Online presence:</h2>

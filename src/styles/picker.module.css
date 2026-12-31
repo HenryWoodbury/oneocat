@@ -1,0 +1,60 @@
+.button,
+.panel {
+  position: fixed;
+  color: var(--text);
+  background: var(--panel-bg);
+  border: 1px solid var(--wave-line);
+}
+
+/* Above #content, which covers the viewport */
+.button {
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 200;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.panel {
+  inset: auto 1rem 4.5rem auto;
+  z-index: 200;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    padding: 0;
+    font-weight: 600;
+  }
+  label {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    cursor: pointer;
+  }
+}
+
+.playback {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.25rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--wave-line);
+  border-radius: 4px;
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}

@@ -24,8 +24,9 @@
       rgba(13, 14, 17, 0) 100%
     );
 */
-    a {
-      pointer-events: all;
+    h1,
+    .card {
+      pointer-events: auto;
     }
   }
 }

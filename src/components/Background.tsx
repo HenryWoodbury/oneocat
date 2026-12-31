@@ -10,6 +10,9 @@ const Background = () => {
 
   const [paused, setPaused] = useState(loadPaused);
 
+  // Classic draws only once, after which there is nothing to pause
+  const [drawn, setDrawn] = useState(false);
+
   const togglePaused = () => {
     setPaused(!paused);
     savePaused(!paused);
@@ -17,18 +20,20 @@ const Background = () => {
 
   const selectEffect = (next: EffectId) => {
     setEffect(next);
+    setDrawn(false);
     saveEffect(next);
   };
 
   return (
     <>
       {effect === 'classic'
-        ? <ClassicWaves paused={paused} />
+        ? <ClassicWaves paused={paused} onDrawingChange={setDrawn} />
         : <Waves key={effect} preset={effect} paused={paused} />}
       <EffectPicker
         effect={effect}
         onSelect={selectEffect}
         paused={paused}
+        playbackDisabled={effect === 'classic' && drawn}
         onTogglePaused={togglePaused}
       />
     </>

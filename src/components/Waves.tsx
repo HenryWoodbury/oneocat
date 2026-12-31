@@ -14,6 +14,8 @@ const Waves = ({ preset, paused }: { preset: keyof typeof PRESETS; paused: boole
   const svg = useRef<SVGSVGElement>(null);
   // Animation time in seconds, which only advances while playing
   const clock = useRef(0);
+  // Kept across effect restarts so that continuous resizing does not stall the animation
+  const lastFrame = useRef<number | null>(null);
   const size = useSize(target);
   const width = size?.width ?? 0;
   const height = size?.height ?? 0;
@@ -33,18 +35,19 @@ const Waves = ({ preset, paused }: { preset: keyof typeof PRESETS; paused: boole
     if (paused) {
       // Paused before anything was drawn: skip to a fully revealed frame
       if (clock.current === 0) clock.current = 60;
+      lastFrame.current = null;
       draw();
       return;
     }
 
-    let lastFrame: number | null = null;
+    draw();
     let frameId = window.requestAnimationFrame(function animate(now) {
       frameId = window.requestAnimationFrame(animate);
-      if (lastFrame !== null) {
-        if (now - lastFrame < FRAME_INTERVAL - 1) return;
-        clock.current += (now - lastFrame) / 1000;
+      if (lastFrame.current !== null) {
+        if (now - lastFrame.current < FRAME_INTERVAL - 1) return;
+        clock.current += (now - lastFrame.current) / 1000;
       }
-      lastFrame = now;
+      lastFrame.current = now;
       draw();
     });
 

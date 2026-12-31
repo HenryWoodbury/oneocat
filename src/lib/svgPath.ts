@@ -7,8 +7,7 @@ const bezierPath = ({
   playY = 30,
   slopeMax = 15,
   svgHeight = 240,
-  svgWidth = 1440,
-  fill = ''
+  svgWidth = 1440
 }) => {
   const waveLenth = Math.ceil(svgWidth / waves);
   const pathMiddle = Math.floor(svgHeight / 2);
@@ -33,32 +32,7 @@ const bezierPath = ({
     }
     pathData += ` ${c}`;
   }
-  if (fill === 'bottom') {
-    pathData += ` V ${svgHeight} H 0 V ${mY}`;
-  }
   return pathData;
 }
 
-const sinPath = ({
-  frequency = 0.02,
-  amplitude = 80,
-  phase = 10,
-  svgHeight = 320,
-  svgWidth = 1440,
-}) => {
-  const waveFrequency = Math.random() * frequency;
-  const waveAmplitude = Math.random() * amplitude;
-  const wavePhase = Math.random() * phase;
-  const waveMiddle = svgHeight / 2;
-
-  let pathData = `M 0 ${waveMiddle}`
-
-  for (let x = 0; x < svgWidth; x++){
-      const y = waveAmplitude * Math.sin(waveFrequency * x + wavePhase) + waveMiddle;
-      pathData += `L ${x} ${y}`;
-  }
-  
-  return pathData; 
-}
-
-export { bezierPath, sinPath };
+export { bezierPath };

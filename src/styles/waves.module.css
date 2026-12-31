@@ -1,67 +1,47 @@
 .waves {
   position: fixed;
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   z-index: 0;
   svg {
     position: absolute;
-    left: 0;
     top: 0;
+    left: 0;
   }
 }
 
-.wavefill {
-  fill: rgba(88, 153, 255, 0.3);
+.fill {
+  fill: var(--wave-fill);
 }
 
-.wavepath {
-  fill: transparent;
-  stroke: rgba(88, 153, 255, 0.3);
+.line,
+.draw {
+  fill: none;
+  stroke: var(--wave-line);
   stroke-width: 1.5;
+}
+
+/* Classic: each path draws itself in once */
+.draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: dash 5s linear;
-  animation-fill-mode: forwards
+  animation: dash 5s linear forwards;
 }
 
-.waveRight {
+.flipped {
   transform: rotate(180deg);
 }
 
+.paused .draw {
+  animation-play-state: paused;
+}
+
+.still .draw {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
 @keyframes dash {
-  from {
-    stroke-dashoffset: 1;
-  }
   to {
     stroke-dashoffset: 0;
-  }
-}
-
-/*
-.wavepath {
-  fill: transparent;
-  stroke: rgba(78, 121, 255, 0.2);
-  stroke-width: 2;
-  animation: fade 3s ease-in alternate infinite;
-}
-
-@keyframes fade {
-  from {
-    stroke-width: 1;
-  }
-  to {
-    stroke-width: 1.5;
-  }
-}
-*/
-
-@media (prefers-color-scheme: light) {
-  .wavefill {
-    fill: rgba(54, 97, 232, 0.2);
-  }
-  .wavepath {
-    stroke: rgba(54, 97, 232, 0.2);
   }
 }

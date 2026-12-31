@@ -13,16 +13,7 @@
     margin: 0 auto;
     padding: 4rem 8rem;
     text-align: center;
-    background: radial-gradient(circle,rgba(13, 14, 17, 1) 40%, rgba(13, 14, 17, 0) 75%);    
-/*    
-    background: linear-gradient(
-      to right,
-      rgba(13, 14, 17, 0) 0%,
-      rgba(13, 14, 17, .6) 30%,
-      rgba(13, 14, 17, .6) 70%,
-      rgba(13, 14, 17, 0) 100%
-    );
-*/
+    background: radial-gradient(circle, var(--page-bg) 40%, transparent 75%);
   }
 }
 
@@ -57,23 +48,6 @@
     #slab {
       padding-top: 4vh;
       padding-bottom: 4vh;
-    }
-  }
-}
-
-@media (prefers-color-scheme: light) {
-  #content {
-    #slab {
-      background: radial-gradient(circle,rgba(255, 255, 255, 1) 40%, rgba(255, 255, 255, 0) 75%);
-/*
-      background: linear-gradient(
-        to right,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, .6) 30%,
-        rgba(255, 255, 255, .6) 70%,
-        rgba(255, 255, 255, 0) 100%
-      );    
-*/
     }
   }
 }

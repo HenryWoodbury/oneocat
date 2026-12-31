@@ -1,54 +1,63 @@
-import { useRef, useMemo, type MouseEvent } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { useSize } from '../hooks/useSize';
-import { bezierPath } from '../lib/svgPath';
-import { Delayer } from './Delayer';
+import { SPACING, PRESETS, createRibbon, ribbonPath, type Ribbon } from '../lib/ribbonPath';
 import css from '../styles/waves.module.css';
 
-const Waves: React.FC = () => {
-  const target = useRef(null);
+const FRAME_INTERVAL = 1000 / 30;
+
+// Generated once per page load so that resizing does not reshuffle the waves
+const ribbons: Ribbon[] = [];
+
+const Waves = ({ preset, paused }: { preset: keyof typeof PRESETS; paused: boolean }) => {
+  const target = useRef<HTMLDivElement>(null);
+  const svg = useRef<SVGSVGElement>(null);
+  // Animation time in seconds, which only advances while playing
+  const clock = useRef(0);
   const size = useSize(target);
-  const svgWidth = size?.width || 1440;
-  const svgHeight = Math.ceil(svgWidth / 6);
-  const viewBox = `0 0 ${svgWidth.toString()} ${svgHeight.toString()}`;
-  const waveCount = 30;
-  const playX = Math.ceil(svgWidth / 40);
-  const playY = Math.ceil(svgHeight / 8);
-  const slopeMax = Math.ceil(svgHeight / 16);
+  const width = size?.width ?? 0;
+  const height = size?.height ?? 0;
+  const count = height ? Math.ceil(height / SPACING) + 1 : 0;
 
-  const paths = useMemo(() =>
-    Array(waveCount)
-      .fill(null)
-      .map(() => bezierPath({ svgWidth, svgHeight, playX, playY, slopeMax })),
-    [waveCount, svgWidth, svgHeight, playX, playY, slopeMax]
-  );
+  useEffect(() => {
+    const paths = svg.current?.querySelectorAll('path');
+    if (!paths?.length) return;
+    while (ribbons.length < paths.length) ribbons.push(createRibbon());
 
-  const waveAnimParams = useMemo(() =>
-    paths.map(() => ({
-      // eslint-disable-next-line react-hooks/purity
-      r: Math.floor(Math.random() * 5000),
-      // eslint-disable-next-line react-hooks/purity
-      flip: Math.floor(Math.random() * 2) === 0,
-    })),
-    [paths]
-  );
-  const waveClick = (event: MouseEvent) => {
-    event.preventDefault();
-    console.log(event);
-  };
+    const draw = () => {
+      paths.forEach((path, i) => {
+        path.setAttribute('d', ribbonPath(ribbons[i], PRESETS[preset], width, i * SPACING, clock.current));
+      });
+    };
+
+    if (paused) {
+      // Paused before anything was drawn: skip to a fully revealed frame
+      if (clock.current === 0) clock.current = 60;
+      draw();
+      return;
+    }
+
+    let lastFrame: number | null = null;
+    let frameId = window.requestAnimationFrame(function animate(now) {
+      frameId = window.requestAnimationFrame(animate);
+      if (lastFrame !== null) {
+        if (now - lastFrame < FRAME_INTERVAL - 1) return;
+        clock.current += (now - lastFrame) / 1000;
+      }
+      lastFrame = now;
+      draw();
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [width, count, preset, paused]);
+
   return (
-    <div className={css.waves} onClick={waveClick} ref={target}>
-      {paths.map((p, i) => {
-        const top = (1000 / waveCount * i - svgHeight / 2).toFixed(2);
-        const { r, flip } = waveAnimParams[i];
-        return (
-          <Delayer timer={r} key={`k${top}`}>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} key={i} className={flip ? css.waveRight : css.waveLeft} style={{top: `${top}px`}}>
-              <path className={css.wavepath} d={p} pathLength="1"></path>
-            </svg>
-          </Delayer>
-        )}
-      )}
+    <div className={css.waves} ref={target} aria-hidden="true">
+      <svg ref={svg} xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        {Array.from({ length: count }, (_, i) => (
+          <path className={preset === 'lines' ? css.line : css.fill} key={i} />
+        ))}
+      </svg>
     </div>
   );
 }
